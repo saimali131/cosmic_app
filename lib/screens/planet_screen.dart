@@ -1,5 +1,8 @@
 import 'package:cosmic_app/screens/earth-screen.dart';
+import 'package:cosmic_app/screens/mars_screen.dart';
+import 'package:cosmic_app/screens/mercury_screen.dart';
 import 'package:cosmic_app/screens/profile-screen.dart';
+import 'package:cosmic_app/screens/venus-screen.dart';
 import 'package:flutter/material.dart';
 
 class PlanetScreen extends StatelessWidget {
@@ -69,7 +72,6 @@ class PlanetScreen extends StatelessWidget {
 
                   GestureDetector(
                     onTap: () {
-                      print("object");
                       Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -110,7 +112,6 @@ class PlanetScreen extends StatelessWidget {
                   children: [
                     GestureDetector(
                       onTap: () {
-                        print("object");
                         Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -154,106 +155,134 @@ class PlanetScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 10.0),
-                      child: Container(
-                        height: height * 0.07,
-                        width: width * 0.35,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.white, width: 2),
-                          borderRadius: BorderRadius.circular(30),
-                          color: const Color.fromARGB(255, 36, 3, 59),
-                        ),
-                        child: const Center(
-                          child: Padding(
-                            padding: EdgeInsets.all(8.0),
-                            child: Row(
-                              children: [
-                                CircleAvatar(
-                                  backgroundImage: AssetImage(
-                                    "images/main.jpeg",
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => VenusScreen(),
+                          ),
+                        );
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 10.0),
+                        child: Container(
+                          height: height * 0.07,
+                          width: width * 0.35,
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.white, width: 2),
+                            borderRadius: BorderRadius.circular(30),
+                            color: const Color.fromARGB(255, 36, 3, 59),
+                          ),
+                          child: const Center(
+                            child: Padding(
+                              padding: EdgeInsets.all(8.0),
+                              child: Row(
+                                children: [
+                                  CircleAvatar(
+                                    backgroundImage: AssetImage(
+                                      "images/earth.jpeg",
+                                    ),
                                   ),
-                                ),
-                                SizedBox(width: 20),
-                                Text(
-                                  "Venus",
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white, // text color
+                                  SizedBox(width: 20),
+                                  Text(
+                                    "Venus",
+                                    style: TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white, // text color
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 10.0),
-                      child: Container(
-                        height: height * 0.07,
-                        width: width * 0.35,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.white, width: 2),
-                          borderRadius: BorderRadius.circular(30),
-                          color: const Color.fromARGB(255, 36, 3, 59),
-                        ),
-                        child: const Center(
-                          child: Padding(
-                            padding: EdgeInsets.all(8.0),
-                            child: Row(
-                              children: [
-                                CircleAvatar(
-                                  backgroundImage: AssetImage(
-                                    "images/main.jpeg",
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => MercuryScreen(),
+                          ),
+                        );
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 10.0),
+                        child: Container(
+                          height: height * 0.07,
+                          width: width * 0.35,
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.white, width: 2),
+                            borderRadius: BorderRadius.circular(30),
+                            color: const Color.fromARGB(255, 36, 3, 59),
+                          ),
+                          child: const Center(
+                            child: Padding(
+                              padding: EdgeInsets.all(8.0),
+                              child: Row(
+                                children: [
+                                  CircleAvatar(
+                                    backgroundImage: AssetImage(
+                                      "images/earth.jpeg",
+                                    ),
                                   ),
-                                ),
-                                SizedBox(width: 20),
-                                Text(
-                                  "Mercury",
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white, // text color
+                                  SizedBox(width: 20),
+                                  Text(
+                                    "Mercury",
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white, // text color
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 10.0),
-                      child: Container(
-                        height: height * 0.07,
-                        width: width * 0.35,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.white, width: 2),
-                          borderRadius: BorderRadius.circular(30),
-                          color: const Color.fromARGB(255, 36, 3, 59),
-                        ),
-                        child: const Center(
-                          child: Padding(
-                            padding: EdgeInsets.all(8.0),
-                            child: Row(
-                              children: [
-                                CircleAvatar(
-                                  backgroundImage: AssetImage(
-                                    "images/main.jpeg",
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => MarsScreen()),
+                        );
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 10.0),
+                        child: Container(
+                          height: height * 0.07,
+                          width: width * 0.35,
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.white, width: 2),
+                            borderRadius: BorderRadius.circular(30),
+                            color: const Color.fromARGB(255, 36, 3, 59),
+                          ),
+                          child: const Center(
+                            child: Padding(
+                              padding: EdgeInsets.all(8.0),
+                              child: Row(
+                                children: [
+                                  CircleAvatar(
+                                    backgroundImage: AssetImage(
+                                      "images/earth.jpeg",
+                                    ),
                                   ),
-                                ),
-                                SizedBox(width: 20),
-                                Text(
-                                  "Mars",
-                                  style: TextStyle(
-                                    fontSize: 23,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white, // text color
+                                  SizedBox(width: 20),
+                                  Text(
+                                    "Mars",
+                                    style: TextStyle(
+                                      fontSize: 23,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white, // text color
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),

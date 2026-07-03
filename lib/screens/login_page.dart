@@ -14,6 +14,7 @@ class _LoginpageState extends State<Loginpage> {
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
+   
 
     return Scaffold(
       body: Stack(
@@ -52,7 +53,7 @@ class _LoginpageState extends State<Loginpage> {
               ),
             ),
           ),
-        
+
           Positioned(
             top: height * 0.3,
             left: width * 0.1,
@@ -111,7 +112,12 @@ class _LoginpageState extends State<Loginpage> {
             child: GestureDetector(
               onTap: () {
                 print("hi");
-                Navigator.push(context, MaterialPageRoute(builder: (context)=>BottomNavBarExample()));
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => BottomNavBarExample(),
+                  ),
+                );
               },
               child: Everyshape(
                 height: height * 0.07,

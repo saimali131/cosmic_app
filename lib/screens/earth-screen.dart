@@ -1,5 +1,3 @@
-import 'package:cosmic_app/component/every-shape.dart';
-import 'package:cosmic_app/screens/planet_screen.dart';
 import 'package:flutter/material.dart';
 
 class Earthscreen extends StatelessWidget {
@@ -17,12 +15,14 @@ class Earthscreen extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () {
-            Navigator.pop(
-              context,
-              MaterialPageRoute(builder: (context) => PlanetScreen()),
-            );
+            Navigator.pop(context);
           },
         ),
+        title: const Text(
+          "Earth",
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
+        centerTitle: true,
         actions: [
           IconButton(
             icon: const Icon(Icons.favorite, color: Colors.white),
@@ -38,199 +38,134 @@ class Earthscreen extends StatelessWidget {
             width: width,
             decoration: const BoxDecoration(
               image: DecorationImage(
-                image: AssetImage("images/main.jpeg"),
+                image: AssetImage("images/earth.jpeg"),
                 filterQuality: FilterQuality.high,
                 fit: BoxFit.cover,
               ),
             ),
           ),
-          Positioned(
-            top: height * 0.25,
-            left: width * 0.35,
-            child: Container(
-              height: height * 0.12,
-              width: height * 0.12,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: Colors.white, width: 2),
-                image: const DecorationImage(
-                  image: AssetImage("images/earth.jpeg"),
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            top: height * 0.385,
-            left: width * 0.36,
 
-            child: Text(
-              "Earth",
-              style: TextStyle(
-                fontSize: 40,
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
+          SingleChildScrollView(
+            padding: EdgeInsets.only(
+              top: height * 0.12,
+              left: width * 0.05,
+              right: width * 0.05,
+              bottom: height * 0.03,
             ),
-          ),
-          Positioned(
-            top: height * 0.5,
-            left: width * 0.06,
-            child: SizedBox(
-              width: width * 0.88, // IMPORTANT
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: const [
-                      Icon(Icons.scale, color: Colors.white, size: 38),
-                      SizedBox(height: 6),
-                      Text(
-                        'Mass (10²⁴ kg)',
-                        style: TextStyle(color: Colors.white70, fontSize: 15),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        '5.97',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
+            child: Column(
+              children: [
+                Container(
+                  height: height * 0.18,
+                  width: height * 0.18,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 2),
+                    image: const DecorationImage(
+                      image: AssetImage("images/earth.jpeg"),
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: const [
-                      Icon(Icons.public, color: Colors.white, size: 38),
-                      SizedBox(height: 6),
-                      Text(
-                        'Gravity (m/s²)',
-                        style: TextStyle(color: Colors.white70, fontSize: 15),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        '9.8',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
+                ),
+
+                SizedBox(height: height * 0.02),
+
+                Text(
+                  "EARTH",
+                  style: TextStyle(
+                    fontSize: width * 0.09,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 3,
                   ),
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: const [
-                      Icon(Icons.wb_sunny, color: Colors.white, size: 38),
-                      SizedBox(height: 6),
-                      Text(
-                        'Day (hours)',
-                        style: TextStyle(color: Colors.white70, fontSize: 15),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        '24',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
+                ),
+
+                SizedBox(height: height * 0.01),
+
+                Text(
+                  "Our Home in the Solar System",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: width * 0.045,
                   ),
-                ],
-              ),
-            ),
-          ),
-          Positioned(
-            top: height * 0.7,
-            left: width * 0.06,
-            child: SizedBox(
-              width: width * 0.88, // IMPORTANT
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: const [
-                      Icon(Icons.rocket_launch, color: Colors.white, size: 38),
-                      SizedBox(height: 6),
-                      Text(
-                        'Velocity (km/s)',
-                        style: TextStyle(color: Colors.white70, fontSize: 15),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        '11.2',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: const [
-                      Icon(Icons.thermostat, color: Colors.white, size: 38),
-                      SizedBox(height: 6),
-                      Text(
-                        'Mean Temp (°C)',
-                        style: TextStyle(color: Colors.white70, fontSize: 15),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        '15',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: const [
-                      Icon(Icons.straighten, color: Colors.white, size: 38),
-                      SizedBox(height: 6),
-                      Text(
-                        'Distance (10⁶ km)',
-                        style: TextStyle(color: Colors.white70, fontSize: 15),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        '149.6',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Positioned(
-            top: height * 0.85,
-            left: width * 0.25,
-            child: Everyshape(
-              height: height * 0.06,
-              width: width * 0.4,
-              text: "Visit",
-              textcolor: Colors.white,
-              containercolor: Colors.blueAccent,
-              textalign: Alignment.center,
-              textsize: 23,
-              fontWeight: FontWeight.bold,
+                ),
+
+                SizedBox(height: height * 0.03),
+
+                infoCard(
+                  context,
+                  "Overview",
+                  "Earth is the third planet from the Sun and the only known planet to support life. It has liquid water covering most of its surface, a protective atmosphere, and a stable climate that allows plants and animals to thrive.",
+                ),
+
+                infoCard(
+                  context,
+                  "Atmosphere",
+                  "Earth's atmosphere is made up mostly of nitrogen and oxygen, with smaller amounts of argon, carbon dioxide, and other gases. This atmosphere protects life from harmful solar radiation and helps regulate the planet's temperature.",
+                ),
+
+                infoCard(context, "Interesting Facts", """
+• Earth is the only known planet with life.
+
+• It has one natural satellite, the Moon.
+
+• 71% of its surface is covered by water.
+
+• Earth's rotation is gradually slowing down.
+
+• It has a strong magnetic field that protects it from solar wind.
+
+• Earth is the densest planet in the Solar System.
+                  """),
+
+                infoCard(
+                  context,
+                  "Did You Know?",
+                  "Earth is the only planet in the Solar System not named after a Roman or Greek god. Its name comes from Old English and Germanic words meaning 'ground'.",
+                ),
+              ],
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget infoCard(BuildContext context, String title, String description) {
+    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery.of(context).size.width;
+
+    return Card(
+      color: Colors.black.withOpacity(0.55),
+      elevation: 8,
+      margin: EdgeInsets.only(bottom: height * 0.025),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      child: Padding(
+        padding: EdgeInsets.all(width * 0.045),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: TextStyle(
+                color: Colors.blueAccent,
+                fontSize: width * 0.06,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            SizedBox(height: height * 0.01),
+            Divider(color: Colors.blue.shade200, thickness: 1),
+            SizedBox(height: height * 0.01),
+            Text(
+              description,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: width * 0.042,
+                height: 1.6,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

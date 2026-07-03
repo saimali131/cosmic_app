@@ -1,3 +1,7 @@
+import 'package:cosmic_app/screens/earth-screen.dart';
+import 'package:cosmic_app/screens/mars_screen.dart';
+import 'package:cosmic_app/screens/mercury_screen.dart';
+import 'package:cosmic_app/screens/venus-screen.dart';
 import 'package:flutter/material.dart';
 import 'package:cosmic_app/screens/profile-screen.dart';
 
@@ -8,6 +12,37 @@ class FavScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
+    void openPlanet(BuildContext context, String name) {
+      switch (name) {
+        case "Earth":
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => Earthscreen()),
+          );
+          break;
+
+        case "Venus":
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const VenusScreen()),
+          );
+          break;
+
+        case "Mercury":
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const MercuryScreen()),
+          );
+          break;
+
+        case "Mars":
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const MarsScreen()),
+          );
+          break;
+      }
+    }
 
     // List of favourite planets (all image paths are Strings)
     final List<Map<String, String>> planets = [
@@ -163,16 +198,21 @@ class FavScreen extends StatelessWidget {
                               style: const TextStyle(color: Colors.white70),
                             ),
                             const SizedBox(height: 10),
-                            Align(
-                              alignment: Alignment.bottomRight,
+                            InkWell(
+                              onTap: () {
+                                openPlanet(context, planet["name"]!);
+                              },
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: const [
                                   Text(
                                     "Details",
-                                    style: TextStyle(color: Colors.cyanAccent),
+                                    style: TextStyle(
+                                      color: Colors.cyanAccent,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
-                                  SizedBox(width: 4),
+                                  SizedBox(width: 5),
                                   Icon(
                                     Icons.arrow_forward,
                                     color: Colors.cyanAccent,
